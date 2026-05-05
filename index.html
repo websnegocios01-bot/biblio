@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Bar de la Biblio – Tapes, Entrepans & Burguers · Abrera</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1209;
+  --paper: #f7f3eb;
+  --paper2: #efe9da;
+  --red: #c0392b;
+  --red2: #e74c3c;
+  --mustard: #d4a017;
+  --mustard2: #f0bc2e;
+  --green: #2d5a1b;
+  --green2: #4a8c2a;
+  --text: #2c1f0a;
+  --muted: #7a6340;
+  --border: rgba(26,18,9,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* GRAIN OVERLAY */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9000;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 52px;
+  background:rgba(247,243,235,0.94);
+  backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--ink);
+  transition:all 0.3s;
+}
+.nav-logo {
+  font-family:'Fraunces',serif;
+  font-size:20px; font-weight:900;
+  color:var(--ink);
+  letter-spacing:-0.02em;
+  display:flex; align-items:center; gap:10px;
+}
+.nav-logo .dot { color:var(--red); }
+nav ul { list-style:none; display:flex; gap:32px; }
+nav a {
+  text-decoration:none; color:var(--muted);
+  font-size:12px; font-weight:500;
+  letter-spacing:0.12em; text-transform:uppercase;
+  transition:color 0.2s;
+}
+nav a:hover { color:var(--red); }
+.nav-tel {
+  background:var(--ink); color:var(--paper) !important;
+  padding:8px 20px; border-radius:2px;
+  font-weight:500 !important;
+  letter-spacing:0.05em !important;
+  transition:background 0.2s !important;
+}
+.nav-tel:hover { background:var(--red) !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height:100vh;
+  background:var(--ink);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Decorative lines */
+#hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.025) 79px, rgba(255,255,255,0.025) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.025) 79px, rgba(255,255,255,0.025) 80px);
+  pointer-events:none;
+}
+
+.hero-left {
+  padding:130px 64px 80px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; z-index:1;
+}
+
+.hero-stamp {
+  display:inline-flex; align-items:center; gap:10px;
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.6);
+  font-size:11px; font-weight:500;
+  letter-spacing:0.18em; text-transform:uppercase;
+  padding:7px 18px; border-radius:2px;
+  margin-bottom:40px; width:fit-content;
+  animation:fadeUp 0.8s ease both;
+}
+.hero-stamp::before { content:'📍'; font-size:12px; }
+
+.hero-title {
+  font-family:'Fraunces',serif;
+  font-size:clamp(60px,7vw,100px);
+  font-weight:900; line-height:0.9;
+  color:#fff;
+  letter-spacing:-0.03em;
+  margin-bottom:8px;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+.hero-title .red { color:var(--red2); }
+.hero-title .italic { font-style:italic; font-weight:700; }
+
+.hero-sub {
+  font-family:'Fraunces',serif;
+  font-size:clamp(20px,2.5vw,30px);
+  color:rgba(255,255,255,0.4);
+  font-weight:300; font-style:italic;
+  margin-bottom:48px;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-desc {
+  color:rgba(255,255,255,0.55);
+  font-size:15px; line-height:1.8;
+  max-width:400px; margin-bottom:52px;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+
+.hero-btns {
+  display:flex; gap:14px; flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.4s ease both;
+}
+
+.btn-red {
+  background:var(--red); color:#fff;
+  padding:14px 32px; border-radius:2px;
+  text-decoration:none; font-weight:500;
+  font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  transition:all 0.25s;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.btn-red:hover {
+  background:var(--red2);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(192,57,43,0.4);
+}
+.btn-outline {
+  border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.75);
+  padding:14px 32px; border-radius:2px;
+  text-decoration:none; font-weight:500;
+  font-size:13px; letter-spacing:0.06em; text-transform:uppercase;
+  transition:all 0.25s;
+}
+.btn-outline:hover { border-color:var(--red); color:var(--red2); }
+
+.hero-right {
+  padding:130px 64px 80px 48px;
+  display:flex; flex-direction:column; justify-content:center;
+  gap:20px; position:relative; z-index:1;
+}
+
+.hero-card {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:4px; padding:28px;
+  transition:all 0.3s;
+}
+.hero-card:hover {
+  background:rgba(192,57,43,0.08);
+  border-color:rgba(192,57,43,0.3);
+  transform:translateX(6px);
+}
+.hero-card-icon { font-size:32px; margin-bottom:12px; display:block; }
+.hero-card h3 {
+  font-family:'Fraunces',serif;
+  font-size:20px; color:#fff; margin-bottom:6px;
+}
+.hero-card p { font-size:13px; color:rgba(255,255,255,0.45); line-height:1.6; }
+
+.hero-rating {
+  display:flex; align-items:center; gap:16px;
+  background:rgba(212,160,23,0.1);
+  border:1px solid rgba(212,160,23,0.25);
+  border-radius:4px; padding:20px 28px;
+}
+.rating-num {
+  font-family:'Fraunces',serif;
+  font-size:48px; font-weight:900; color:var(--mustard2);
+  line-height:1;
+}
+.rating-info { flex:1; }
+.rating-stars { color:var(--mustard2); font-size:18px; letter-spacing:3px; margin-bottom:4px; }
+.rating-count { font-size:12px; color:rgba(255,255,255,0.4); letter-spacing:0.05em; }
+
+/* ── INFO BAR ── */
+.info-bar {
+  background:var(--red);
+  padding:18px 52px;
+  display:flex; justify-content:center; align-items:center;
+  gap:40px; flex-wrap:wrap;
+}
+.info-item {
+  display:flex; align-items:center; gap:10px;
+  color:rgba(255,255,255,0.9); font-size:13px; font-weight:500;
+  letter-spacing:0.03em;
+}
+.info-icon { font-size:16px; }
+.info-sep { width:1px; height:20px; background:rgba(255,255,255,0.25); }
+
+/* ── SECTIONS ── */
+section { padding:96px 52px; }
+.section-label {
+  font-size:11px; font-weight:500;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--red); margin-bottom:16px;
+  display:flex; align-items:center; gap:12px;
+}
+.section-label::after {
+  content:''; flex:1; height:1px;
+  background:var(--border); max-width:60px;
+}
+.section-title {
+  font-family:'Fraunces',serif;
+  font-size:clamp(38px,4.5vw,64px);
+  font-weight:900; line-height:1;
+  color:var(--ink); letter-spacing:-0.02em;
+  margin-bottom:20px;
+}
+.section-title em { font-style:italic; color:var(--red); }
+.section-desc {
+  font-size:16px; color:var(--muted);
+  line-height:1.8; max-width:540px;
+}
+
+/* ── CARTA ── */
+#carta { background:var(--paper); }
+.carta-layout {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 2fr; gap:80px;
+  align-items:start;
+}
+.carta-sticky { position:sticky; top:100px; }
+
+.carta-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:2px;
+  border:2px solid var(--ink);
+}
+.carta-item {
+  padding:28px 24px;
+  border:1px solid transparent;
+  background:#fff;
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+}
+.carta-item::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; bottom:0;
+  width:3px;
+  background:var(--red);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:transform 0.3s;
+}
+.carta-item:hover { background:var(--paper); }
+.carta-item:hover::before { transform:scaleY(1); }
+
+.carta-item.featured {
+  grid-column:span 2;
+  background:var(--ink); color:#fff;
+}
+.carta-item.featured::before { background:var(--red2); }
+.carta-item.featured h3 { color:#fff; }
+.carta-item.featured p { color:rgba(255,255,255,0.5); }
+
+.carta-emoji { font-size:28px; margin-bottom:12px; display:block; }
+.carta-item h3 {
+  font-family:'Fraunces',serif;
+  font-size:18px; font-weight:700;
+  color:var(--ink); margin-bottom:6px;
+}
+.carta-item p { font-size:13px; color:var(--muted); line-height:1.6; }
+.carta-badge {
+  position:absolute; top:12px; right:12px;
+  background:var(--red); color:#fff;
+  font-size:9px; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  padding:3px 8px; border-radius:1px;
+}
+
+/* ── ESPECIALIDADES ── */
+#especialidades { background:var(--paper2); }
+.esp-inner { max-width:1200px; margin:0 auto; }
+.esp-header { margin-bottom:64px; }
+
+.esp-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border:2px solid var(--ink);
+}
+.esp-card {
+  padding:36px 28px;
+  border-right:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  background:#fff;
+  transition:all 0.3s;
+  cursor:default;
+}
+.esp-card:nth-child(4n) { border-right:none; }
+.esp-card:hover { background:var(--ink); }
+.esp-card:hover h4 { color:#fff; }
+.esp-card:hover p { color:rgba(255,255,255,0.5); }
+.esp-card:hover .esp-num { color:rgba(255,255,255,0.15); }
+.esp-num {
+  font-family:'Fraunces',serif;
+  font-size:48px; font-weight:900;
+  color:var(--paper2); line-height:1;
+  margin-bottom:16px;
+  transition:color 0.3s;
+}
+.esp-icon { font-size:32px; margin-bottom:12px; display:block; }
+.esp-card h4 {
+  font-family:'Fraunces',serif;
+  font-size:17px; color:var(--ink);
+  margin-bottom:8px; transition:color 0.3s;
+}
+.esp-card p { font-size:13px; color:var(--muted); line-height:1.6; transition:color 0.3s; }
+
+/* ── BURGUERS ── */
+#burguers { background:var(--ink); }
+#burguers .section-label { color:var(--mustard2); }
+#burguers .section-title { color:#fff; }
+#burguers .section-title em { color:var(--mustard2); }
+#burguers .section-desc { color:rgba(255,255,255,0.5); }
+
+.burguers-inner { max-width:1200px; margin:0 auto; }
+.burguers-header { margin-bottom:64px; }
+
+.burguers-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+}
+.burguer-card {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:36px 28px;
+  transition:all 0.3s;
+  position:relative; overflow:hidden;
+}
+.burguer-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:3px;
+  background:linear-gradient(90deg,var(--mustard),var(--mustard2));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 0.3s;
+}
+.burguer-card:hover { background:rgba(212,160,23,0.08); }
+.burguer-card:hover::after { transform:scaleX(1); }
+.burguer-card.special {
+  background:rgba(212,160,23,0.1);
+  border-color:rgba(212,160,23,0.25);
+}
+.burguer-icon { font-size:40px; margin-bottom:20px; display:block; }
+.burguer-card h3 {
+  font-family:'Fraunces',serif;
+  font-size:22px; color:#fff; margin-bottom:10px;
+}
+.burguer-card p { font-size:14px; color:rgba(255,255,255,0.45); line-height:1.7; }
+.burguer-tag {
+  display:inline-block;
+  background:var(--mustard); color:var(--ink);
+  font-size:10px; font-weight:700;
+  letter-spacing:0.1em; text-transform:uppercase;
+  padding:3px 10px; border-radius:1px; margin-top:16px;
+}
+
+/* ── RESEÑAS ── */
+#resenas { background:var(--paper); }
+.resenas-inner { max-width:1200px; margin:0 auto; }
+.resenas-header { text-align:center; margin-bottom:64px; }
+.resenas-header .section-label { justify-content:center; }
+.resenas-header .section-label::after { display:none; }
+.resenas-header .section-desc { margin:0 auto; }
+
+.resenas-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:2px;
+  border:2px solid var(--ink);
+}
+.resena {
+  background:#fff; padding:32px;
+  border-right:1px solid var(--ink);
+  transition:all 0.3s;
+}
+.resena:last-child { border-right:none; }
+.resena:hover { background:var(--ink); }
+.resena:hover .resena-text { color:rgba(255,255,255,0.7); }
+.resena:hover .resena-name { color:#fff; }
+.resena:hover .resena-meta { color:rgba(255,255,255,0.4); }
+.resena:hover .resena-stars { color:var(--mustard2); }
+.resena-stars { color:var(--mustard); font-size:14px; margin-bottom:16px; letter-spacing:3px; transition:color 0.3s; }
+.resena-text {
+  font-family:'Fraunces',serif;
+  font-size:16px; font-style:italic;
+  color:var(--text); line-height:1.7;
+  margin-bottom:24px; transition:color 0.3s;
+}
+.resena-author { display:flex; align-items:center; gap:12px; }
+.resena-avatar {
+  width:36px; height:36px; border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--mustard));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:700; font-size:13px; flex-shrink:0;
+}
+.resena-name { font-weight:600; font-size:13px; color:var(--ink); transition:color 0.3s; }
+.resena-meta { font-size:11px; color:var(--muted); letter-spacing:0.05em; transition:color 0.3s; }
+
+/* ── HORARIO / CONTACTO ── */
+#contacto { background:var(--paper2); }
+.contacto-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:80px;
+}
+
+.horario-block { margin-top:36px; }
+.horario-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+.h-day { font-weight:600; color:var(--ink); }
+.h-time { color:var(--muted); }
+.h-open {
+  font-size:10px; font-weight:700;
+  color:var(--green2); background:rgba(74,140,42,0.1);
+  padding:3px 10px; border-radius:2px;
+  letter-spacing:0.08em; text-transform:uppercase;
+}
+
+.contact-list { margin-top:36px; display:flex; flex-direction:column; gap:12px; }
+.contact-row {
+  display:flex; align-items:center; gap:16px;
+  background:#fff; border:1px solid var(--border);
+  padding:18px 22px; border-radius:2px;
+  text-decoration:none; transition:all 0.25s;
+}
+.contact-row:hover {
+  border-color:var(--red);
+  transform:translateX(4px);
+  box-shadow:4px 0 0 var(--red);
+}
+.contact-icon-box {
+  width:42px; height:42px; border-radius:2px;
+  background:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0;
+}
+.contact-label { font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+.contact-val { font-size:15px; font-weight:600; color:var(--ink); }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--ink);
+  padding:60px 52px 32px;
+}
+.footer-inner { max-width:1200px; margin:0 auto; }
+.footer-top {
+  display:flex; justify-content:space-between;
+  gap:48px; flex-wrap:wrap;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:32px;
+}
+.footer-logo {
+  font-family:'Fraunces',serif;
+  font-size:28px; font-weight:900; color:#fff;
+  margin-bottom:12px;
+}
+.footer-logo span { color:var(--red2); }
+.footer-tagline { font-size:14px; color:rgba(255,255,255,0.4); max-width:260px; line-height:1.7; }
+.footer-col h4 {
+  font-size:11px; font-weight:700;
+  letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--mustard2); margin-bottom:20px;
+}
+.footer-col ul { list-style:none; }
+.footer-col li { margin-bottom:10px; font-size:14px; color:rgba(255,255,255,0.45); }
+.footer-col li:hover { color:rgba(255,255,255,0.8); cursor:pointer; }
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:16px;
+  font-size:12px; color:rgba(255,255,255,0.3);
+}
+.footer-badges { display:flex; gap:8px; flex-wrap:wrap; }
+.f-badge {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.4);
+  font-size:11px; font-weight:500;
+  padding:4px 12px; border-radius:2px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal { opacity:0; transform:translateY(28px); transition:all 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav { padding:16px 24px; }
+  nav ul { display:none; }
+  #hero { grid-template-columns:1fr; }
+  .hero-left { padding:100px 28px 48px; }
+  .hero-right { display:none; }
+  section { padding:72px 24px; }
+  .carta-layout { grid-template-columns:1fr; gap:48px; }
+  .carta-sticky { position:static; }
+  .carta-grid { grid-template-columns:1fr; }
+  .carta-item.featured { grid-column:span 1; }
+  .esp-grid { grid-template-columns:1fr 1fr; }
+  .burguers-grid { grid-template-columns:1fr; }
+  .resenas-grid { grid-template-columns:1fr; }
+  .resena { border-right:none; border-bottom:1px solid var(--ink); }
+  .contacto-inner { grid-template-columns:1fr; gap:48px; }
+  .info-bar { padding:16px 24px; gap:16px; }
+  .info-sep { display:none; }
+  .footer-top { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">El Bar de la Biblio<span class="dot">.</span></div>
+  <ul>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#burguers">Burguers</a></li>
+    <li><a href="#resenas">Opinions</a></li>
+    <li><a href="#contacto" class="nav-tel">📞 Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-stamp">C/ Federico García Lorca 13 · Abrera</div>
+    <h1 class="hero-title">
+      El Bar<br>
+      <span class="italic">de la</span><br>
+      <span class="red">Biblio</span>
+    </h1>
+    <p class="hero-sub">Tapes, entrepans i burguers</p>
+    <p class="hero-desc">El bar de barri d'Abrera on la cuina de mercat es troba amb les millors hamburgueses artesanes. Racions generoses, ingredients frescos i una carta per a tots els gustos.</p>
+    <div class="hero-btns">
+      <a href="#carta" class="btn-red">🍽️ Veure la carta</a>
+      <a href="tel:679495523" class="btn-outline">📞 679 495 523</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-rating reveal">
+      <div class="rating-num">3,6</div>
+      <div class="rating-info">
+        <div class="rating-stars">★★★★</div>
+        <div style="color:#fff;font-size:14px;font-weight:500;margin-bottom:4px;">Google Maps</div>
+        <div class="rating-count">311 RESSENYES</div>
+      </div>
+    </div>
+    <div class="hero-card reveal">
+      <span class="hero-card-icon">🍔</span>
+      <h3>Burguers Artesanes</h3>
+      <p>Elaborades al moment amb carn fresca. La Biblio Burguer és la favorita del barri.</p>
+    </div>
+    <div class="hero-card reveal">
+      <span class="hero-card-icon">🥘</span>
+      <h3>Cuina de Mercat</h3>
+      <p>Paella, fideuà, bacallà, dorada a la planxa... plats casolans de tota la vida.</p>
+    </div>
+    <div class="hero-card reveal">
+      <span class="hero-card-icon">🍺</span>
+      <h3>Tapes & Entrepans</h3>
+      <p>Patates braves, llom a la brasa, croquetes... i entrepans de pa de pagès.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item"><span class="info-icon">📍</span> C/ Federico García Lorca 13, Abrera</div>
+  <div class="info-sep"></div>
+  <div class="info-item"><span class="info-icon">📞</span> 679 495 523</div>
+  <div class="info-sep"></div>
+  <div class="info-item"><span class="info-icon">🍽️</span> Tapes · Entrepans · Burguers</div>
+  <div class="info-sep"></div>
+  <div class="info-item"><span class="info-icon">💰</span> Preus molt ajustats</div>
+</div>
+
+<!-- CARTA -->
+<section id="carta">
+  <div class="carta-layout">
+    <div class="carta-sticky reveal">
+      <p class="section-label">La nostra carta</p>
+      <h2 class="section-title">Menjar<br>de <em>veritat</em></h2>
+      <p class="section-desc">Cuina casolana elaborada amb producte fresc. Racions generoses a preus honestos. Per als que saben el que volen.</p>
+      <br><br>
+      <a href="tel:679495523" class="btn-red">Truca i reserva</a>
+    </div>
+    <div class="carta-grid reveal">
+      <div class="carta-item featured">
+        <span class="carta-emoji">🥘</span>
+        <h3>Arrossos i Fideuàs</h3>
+        <p>La nostra especialitat. Paella de marisc, fideuà negra, arròs de muntanya... elaborats al moment per a grup mínim de 2 persones.</p>
+        <span class="carta-badge">Estrella</span>
+      </div>
+      <div class="carta-item">
+        <span class="carta-emoji">🍔</span>
+        <h3>Burguers Artesanes</h3>
+        <p>Carn fresca, pa brioche, salses de la casa. La Biblio Burguer és inoblidable.</p>
+        <span class="carta-badge">Popular</span>
+      </div>
+      <div class="carta-item">
+        <span class="carta-emoji">🥪</span>
+        <h3>Entrepans</h3>
+        <p>Llom, truita, bacallà, botifarra... pa de pagès cruixent amb farcit generós.</p>
+      </div>
+      <div class="carta-item">
+        <span class="carta-emoji">🍟</span>
+        <h3>Tapes</h3>
+        <p>Patates braves, croquetes, calamars, pernil ibèric amb pa amb tomàquet.</p>
+        <span class="carta-badge">Popular</span>
+      </div>
+      <div class="carta-item">
+        <span class="carta-emoji">🐟</span>
+        <h3>Planxa</h3>
+        <p>Dorada sencera, sípia, carn... tot cuinat a la brasa amb oli d'oliva verge.</p>
+      </div>
+      <div class="carta-item">
+        <span class="carta-emoji">🍗</span>
+        <h3>Fregits & Combinats</h3>
+        <p>Tires de pollastre arrebossat, calamars, croquetes i patates cuites al punt.</p>
+      </div>
+      <div class="carta-item">
+        <span class="carta-emoji">🥓</span>
+        <h3>Tapes de la Casa</h3>
+        <p>Llardons, botifarra a la brasa, xistorra al vi... tapes per compartir i gaudir.</p>
+      </div>
+      <div class="carta-item">
+        <span class="carta-emoji">☕</span>
+        <h3>Esmorzars</h3>
+        <p>Cafès, torrades, entrepans calents. L'inici del dia com cal, sense presses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALITATS -->
+<section id="especialidades">
+  <div class="esp-inner">
+    <div class="esp-header reveal">
+      <p class="section-label">Per què elegirnos</p>
+      <h2 class="section-title">Qualitat en <em>cada detall</em></h2>
+    </div>
+    <div class="esp-grid reveal">
+      <div class="esp-card">
+        <div class="esp-num">01</div>
+        <span class="esp-icon">🍔</span>
+        <h4>Burguers Artesanes</h4>
+        <p>Fetes al moment amb carn fresca. Cap congelat. Cap compromís.</p>
+      </div>
+      <div class="esp-card">
+        <div class="esp-num">02</div>
+        <span class="esp-icon">🥘</span>
+        <h4>Arrossos de la Casa</h4>
+        <p>Paella de marisc i fideuà elaborades al moment. Reserva amb antelació.</p>
+      </div>
+      <div class="esp-card">
+        <div class="esp-num">03</div>
+        <span class="esp-icon">🐟</span>
+        <h4>Peix Fresc</h4>
+        <p>Dorada a la planxa, sípia, bacallà. Producte de mercat cada dia.</p>
+      </div>
+      <div class="esp-card">
+        <div class="esp-num">04</div>
+        <span class="esp-icon">💰</span>
+        <h4>Preus Ajustats</h4>
+        <p>Menjar bé no ha de costar un ronyó. Aquí el preu és sempre just.</p>
+      </div>
+      <div class="esp-card">
+        <div class="esp-num">05</div>
+        <span class="esp-icon">🍺</span>
+        <h4>Cervesa ben Freda</h4>
+        <p>Estrella Damm de pressió. La millor companyia per a les tapes.</p>
+      </div>
+      <div class="esp-card">
+        <div class="esp-num">06</div>
+        <span class="esp-icon">👨‍🍳</span>
+        <h4>Cuina Casolana</h4>
+        <p>Receptes de tota la vida, elaborades amb mà i experiència.</p>
+      </div>
+      <div class="esp-card">
+        <div class="esp-num">07</div>
+        <span class="esp-icon">🏠</span>
+        <h4>Ambient de Barri</h4>
+        <p>Un lloc on tothom et coneix. Caliu autèntic, sense pretensions.</p>
+      </div>
+      <div class="esp-card">
+        <div class="esp-num">08</div>
+        <span class="esp-icon">📍</span>
+        <h4>Al Cor d'Abrera</h4>
+        <p>C/ Federico García Lorca 13. Fàcil d'aparcar, fàcil de trobar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BURGUERS -->
+<section id="burguers">
+  <div class="burguers-inner">
+    <div class="burguers-header reveal">
+      <p class="section-label">Especialitat de la casa</p>
+      <h2 class="section-title">Les nostres <em>Burguers</em></h2>
+      <p class="section-desc">Artesanes, generoses i elaborades al moment. Pa brioche, carn fresca i salses de la casa. Una experiència diferent en cada mossegada.</p>
+    </div>
+    <div class="burguers-grid reveal">
+      <div class="burguer-card special">
+        <span class="burguer-icon">🏆</span>
+        <h3>La Biblio Burguer</h3>
+        <p>La nostra estrella. Carn de vedella, formatge fos, ceba caramel·litzada i salsa de la casa. La que tothom demana.</p>
+        <span class="burguer-tag">La més demanada</span>
+      </div>
+      <div class="burguer-card">
+        <span class="burguer-icon">🧀</span>
+        <h3>Burguer de Formatge</h3>
+        <p>Doble formatge fos, bacon cruixent i salsa especial. Per als amants del formatge.</p>
+      </div>
+      <div class="burguer-card">
+        <span class="burguer-icon">🥗</span>
+        <h3>Burguer Gourmet</h3>
+        <p>Rúcula fresca, brie cremos, melmelada de figues i carn de qualitat. Sofisticada i deliciosa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESENAS -->
+<section id="resenas">
+  <div class="resenas-inner">
+    <div class="resenas-header reveal">
+      <p class="section-label">Opinions dels clients</p>
+      <h2 class="section-title">El que diuen <em>de nosaltres</em></h2>
+      <p class="section-desc">Més de 311 ressenyes a Google Maps. Llegeix el que opinen els nostres clients habituals.</p>
+    </div>
+    <div class="resenas-grid reveal">
+      <div class="resena">
+        <div class="resena-stars">★★★★★</div>
+        <p class="resena-text">"Pese a que estaban a tope por el partido el trato ha sido exquisito. Food: 5, Service: 5, Atmosphere: 5."</p>
+        <div class="resena-author">
+          <div class="resena-avatar">J</div>
+          <div>
+            <div class="resena-name">Javier Garcia</div>
+            <div class="resena-meta">Google Maps · fa 4 mesos</div>
+          </div>
+        </div>
+      </div>
+      <div class="resena">
+        <div class="resena-stars">★★★★★</div>
+        <p class="resena-text">"He venido ya dos veces y sin duda volveré a repetir. La comida está buenísima y hay bastante variedad."</p>
+        <div class="resena-author">
+          <div class="resena-avatar">C</div>
+          <div>
+            <div class="resena-name">Client fidel</div>
+            <div class="resena-meta">Google Maps · gener 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="resena">
+        <div class="resena-stars">★★★★☆</div>
+        <p class="resena-text">"Raciones abundantes y GRANDES. Nos tuvimos que llevar las sobras. Excelente relación calidad-precio."</p>
+        <div class="resena-author">
+          <div class="resena-avatar">M</div>
+          <div>
+            <div class="resena-name">Maria R.</div>
+            <div class="resena-meta">Google Maps</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner">
+    <div class="reveal">
+      <p class="section-label">Quan obrim</p>
+      <h2 class="section-title">Horaris <em>i dies</em></h2>
+      <div class="horario-block">
+        <div class="horario-row">
+          <span class="h-day">Dilluns</span>
+          <span class="h-time">Des de les 8:00</span>
+          <span class="h-open">Obert</span>
+        </div>
+        <div class="horario-row">
+          <span class="h-day">Dimarts</span>
+          <span class="h-time">Des de les 8:00</span>
+          <span class="h-open">Obert</span>
+        </div>
+        <div class="horario-row">
+          <span class="h-day">Dimecres</span>
+          <span class="h-time">Des de les 8:00</span>
+          <span class="h-open">Obert</span>
+        </div>
+        <div class="horario-row">
+          <span class="h-day">Dijous</span>
+          <span class="h-time">Des de les 8:00</span>
+          <span class="h-open">Obert</span>
+        </div>
+        <div class="horario-row">
+          <span class="h-day">Divendres</span>
+          <span class="h-time">Des de les 8:00</span>
+          <span class="h-open">Obert</span>
+        </div>
+        <div class="horario-row">
+          <span class="h-day">Dissabte</span>
+          <span class="h-time">Des de les 8:00</span>
+          <span class="h-open">Obert</span>
+        </div>
+        <div class="horario-row">
+          <span class="h-day">Diumenge</span>
+          <span class="h-time">Consultar horari</span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-label">On som</p>
+      <h2 class="section-title">Contacte <em>directe</em></h2>
+      <div class="contact-list">
+        <a href="tel:679495523" class="contact-row">
+          <div class="contact-icon-box">📞</div>
+          <div>
+            <div class="contact-label">Telèfon</div>
+            <div class="contact-val">679 495 523</div>
+          </div>
+        </a>
+        <a href="https://maps.google.com/?q=El+Bar+de+la+Biblio+Abrera" target="_blank" class="contact-row">
+          <div class="contact-icon-box">📍</div>
+          <div>
+            <div class="contact-label">Adreça</div>
+            <div class="contact-val">C/ Federico García Lorca 13, Abrera</div>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/elbardelabiblio/" target="_blank" class="contact-row">
+          <div class="contact-icon-box">📸</div>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-val">@elbardelabiblio</div>
+          </div>
+        </a>
+        <div class="contact-row">
+          <div class="contact-icon-box">🥡</div>
+          <div>
+            <div class="contact-label">Serveis</div>
+            <div class="contact-val">Local · Per emportar · Reserves</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">El Bar de la Biblio<span>.</span></div>
+        <p class="footer-tagline">Tapes, entrepans i burguers artesanes al cor d'Abrera. Cuina casolana, preus justos i molt d'amor.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Carta</h4>
+        <ul>
+          <li>Burguers Artesanes</li>
+          <li>Tapes & Entrepans</li>
+          <li>Arrossos & Fideuàs</li>
+          <li>Planxa & Fregits</li>
+          <li>Esmorzars</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacte</h4>
+        <ul>
+          <li>📞 679 495 523</li>
+          <li>📍 C/ F. García Lorca 13</li>
+          <li>🏘️ 08630 Abrera</li>
+          <li>📸 @elbardelabiblio</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 El Bar de la Biblio · Abrera, Barcelona</span>
+      <div class="footer-badges">
+        <span class="f-badge">🍔 Burguers Artesanes</span>
+        <span class="f-badge">🥘 Arrossos</span>
+        <span class="f-badge">📞 Reserves</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow =
+    window.scrollY > 50 ? '0 4px 24px rgba(26,18,9,0.12)' : 'none';
+});
+</script>
+</body>
+</html>
